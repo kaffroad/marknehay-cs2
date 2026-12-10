@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARKNEHAY // CS2 Skins &amp; Cases</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --panel: #131826;
+      --panel-2: #192033;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --green: #22c55e;
+      --gold: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.15), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 14, 23, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; letter-spacing: 0.04em; }
+    .brand span { color: var(--accent); }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tab-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: var(--text);
+    }
+
+    .status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .online-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--panel-2);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .btn-green { background: #16a34a; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    /* Чистый слайдер без торчащего соседнего экрана */
+    .slider-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .slides {
+      display: flex;
+      width: 200%;
+      align-items: flex-start;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide {
+      width: 50%;
+      flex: 0 0 50%;
+      min-width: 0;
+      padding: 0 2px 24px;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .slide.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    .live-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .drop-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--rarity, var(--accent));
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .drop-chip img { width: 50px; height: 36px; object-fit: contain; }
+    .drop-chip b { display: block; font-size: 12px; }
+    .drop-chip small { color: var(--muted); font-size: 11px; }
+
+    /* Авто-реклама без кнопки */
+    .promo-frame {
+      position: relative;
+      height: 168px;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background:
+        radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.28), transparent 36%),
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.24), transparent 38%),
+        radial-gradient(circle at 80% 50%, rgba(56, 189, 248, 0.24), transparent 36%),
+        #07070c;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .promo-badge {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 3;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(11, 14, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .promo-stage, .promo-packshot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .promo-stage { padding: 14px 24px; }
+
+    .promo-items {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      justify-items: center;
+      gap: 12px;
+    }
+
+    .promo-slot {
+      width: 196px;
+      height: 112px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.18);
+      transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    .promo-frame.is-blur .promo-slot img {
+      filter: blur(8px) brightness(1.15);
+      transform: scale(1.24, 1.06);
+    }
+
+    .promo-frame.is-win .promo-slot:not(.is-center) img {
+      opacity: 0.36;
+      transform: scale(1.04);
+    }
+
+    .promo-frame.is-win .promo-slot.is-center img {
+      transform: scale(1.36);
+      filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.65));
+    }
+
+    .promo-packshot {
+      background: radial-gradient(circle at 38% 50%, rgba(168, 85, 247, 0.38), #07070c 62%);
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .promo-frame.is-brand .promo-packshot { opacity: 1; }
+    .promo-frame.is-brand .promo-stage { opacity: 0; }
+
+    .promo-packshot b {
+      font-size: 30px;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+    }
+
+    .promo-packshot small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .hero {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      cursor: pointer;
+    }
+
+    .hero-media {
+      height: 235px;
+      overflow: hidden;
+      background: #070910;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 48%;
+      transform: scale(1.06);
+      display: block;
+    }
+
+    .hero-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, rgba(19, 24, 38, 0.96), rgba(25, 32, 51, 0.92));
+      flex-wrap: wrap;
+    }
+
+    h2 { font-size: 20px; margin: 26px 0 14px; }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .box-card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .box-card img { width: 100%; height: 205px; object-fit: contain; }
+    .box-meta { display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 12px; color: var(--muted); }
+
+    .roulette-panel {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #070910;
+      border: 1px solid var(--border);
+      height: 132px;
+      margin-top: 12px;
+    }
+
+    .pointer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      z-index: 3;
+    }
+
+    .track {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      gap: 10px;
+      padding: 10px;
+      will-change: transform;
+    }
+
+    .slot {
+      flex: 0 0 140px;
+      height: 108px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--rarity, var(--accent));
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .slot img { width: 100%; height: 58px; object-fit: contain; }
+    .slot span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .inv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .inv-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--rarity, var(--accent));
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inv-item img { width: 100%; height: 92px; object-fit: contain; }
+    .inv-empty {
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .upgrader-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .upgrader-grid { grid-template-columns: 1fr; }
+    }
+
+    .up-card {
+      background: linear-gradient(180deg, rgba(25, 32, 51, 0.92), rgba(15, 20, 32, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
+    }
+
+    .wheel-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(56, 189, 248, 0.14), transparent 58%),
+        linear-gradient(180deg, #161d2f, #0d111d);
+    }
+
+    .up-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(7, 9, 16, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .up-mini {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .up-mini img { width: 72px; height: 42px; object-fit: contain; }
+    .up-mini span {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      border-radius: 50%;
+      padding: 12px;
+      background: radial-gradient(circle at 30% 25%, #2a344f, #0b0f1a 72%);
+      box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 0.16),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.75);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .wheel-stage.is-win {
+      box-shadow: 0 0 36px rgba(34, 197, 94, 0.42), 0 22px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .wheel-stage.is-lose {
+      box-shadow: 0 0 36px rgba(239, 68, 68, 0.4), 0 22px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.22));
+    }
+
+    .wheel-needle-arm {
+      position: absolute;
+      inset: 0;
+      transform: rotate(0deg);
+      pointer-events: none;
+    }
+
+    .wheel-needle {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 26px;
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+      background: linear-gradient(180deg, #fef08a, #f59e0b);
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.85));
+    }
+
+    .wheel-core {
+      position: absolute;
+      inset: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #202942, #0c101b 74%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .wheel-core strong { font-size: 32px; letter-spacing: -0.02em; }
+
+    .pick-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+
+    .pick-btn.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .pick-btn img { width: 100%; height: 64px; object-fit: contain; }
+    .pick-btn span { font-size: 12px; color: var(--muted); }
+
+    footer {
+      margin: 24px 0 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">MARKNEHAY <span>CS2</span></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabCases" type="button">Кейсы</button>
+        <button class="tab-btn" id="tabUpgrader" type="button">Апгрейдер</button>
+      </div>
+      <div class="status">
+        <div class="pill"><span class="online-dot"></span>1 428 онлайн</div>
+        <div class="pill" id="balance">60.00 BYN</div>
+        <button class="btn-green" id="topupBtn" type="button">+30 BYN</button>
+        <button id="muteBtn" type="button">Звук: вкл</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="slider-viewport">
+      <div class="slides" id="slides">
+        <section class="slide" id="slideCases">
+          <section class="live-strip" id="liveStrip" aria-label="Скины в обороте"></section>
+
+          <section class="promo-frame" id="promoFrame" aria-label="Реклама MARKNEHAY">
+            <span class="promo-badge">Промо</span>
+            <div class="promo-stage">
+              <div class="promo-items">
+                <div class="promo-slot"><img id="promoLeft" src="mac10.png" alt="MAC-10" /></div>
+                <div class="promo-slot is-center"><img id="promoCenter" src="ak.png" alt="AK-47" /></div>
+                <div class="promo-slot"><img id="promoRight" src="m4.png" alt="M4A1-S" /></div>
+              </div>
+            </div>
+            <div class="promo-packshot">
+              <div>
+                <b>MARKNEHAY<br />DROP</b>
+                <small>Нажми, чтобы открыть Vice Neon Box</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="hero" id="heroBanner">
+            <div class="hero-media">
+              <img src="banner.png" alt="MARKNEHAY CORP: Открывай больше. Получай лучшее!" />
+            </div>
+            <div class="hero-bar">
+              <div><strong>MARKNEHAY CORP:</strong> открывай боксы или уходи в апгрейд на соседнем слайде</div>
+              <button class="btn-primary" type="button">Крутить Toxic Jungle • 6.00 BYN</button>
+            </div>
+          </section>
+
+          <h2>Фирменные боксы</h2>
+          <section class="boxes" id="boxesGrid"></section>
+
+          <section class="roulette-panel">
+            <div>
+              <strong id="rouletteTitle">Выбери бокс выше или нажми на баннер</strong>
+              <div class="tag" id="rouletteResult">Баланс и инвентарь сохраняются в браузере</div>
+            </div>
+            <div class="viewport">
+              <div class="pointer"></div>
+              <div class="track" id="track"></div>
+            </div>
+          </section>
+
+          <div class="inv-head">
+            <h2 style="margin:0">Твой инвентарь (<span id="invCount">0</span>)</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button id="goUpgraderBtn" type="button">В апгрейдер →</button>
+              <button class="btn-danger" id="sellAllBtn" type="button">Продать всё</button>
+            </div>
+          </div>
+          <section id="invContainer"></section>
+        </section>
+
+        <section class="slide is-hidden" id="slideUpgrader">
+          <div class="inv-head" style="margin-top:8px">
+            <div>
+              <h2 style="margin:0">Апгрейдер скинов</h2>
+              <div class="tag">Выбери свой скин слева и цель справа — шанс считается по цене</div>
+            </div>
+            <button id="backCasesBtn" type="button">← Назад к кейсам</button>
+          </div>
+
+          <div class="upgrader-grid">
+            <div class="up-card">
+              <strong>1. Твой скин</strong>
+              <div class="pick-list" id="upSourceList"></div>
+            </div>
+
+            <div class="up-card wheel-box">
+              <div class="up-pair">
+                <div class="up-mini">
+                  <img id="upFromImg" src="mac10.png" alt="" />
+                  <span id="upFromName">Не выбран</span>
+                </div>
+                <strong>→</strong>
+                <div class="up-mini">
+                  <img id="upToImg" src="awp.png" alt="" />
+                  <span id="upToName">AWP</span>
+                </div>
+              </div>
+
+              <div class="wheel-stage" id="wheelStage">
+                <svg class="wheel-svg" viewBox="0 0 220 220" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="winArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="55%" stop-color="#22c55e" />
+                      <stop offset="100%" stop-color="#4ade80" />
+                    </linearGradient>
+                  </defs>
+                  <g transform="rotate(-90 110 110)">
+                    <circle cx="110" cy="110" r="88" fill="none" stroke="#182034" stroke-width="22" />
+                    <circle
+                      id="wheelArc"
+                      cx="110"
+                      cy="110"
+                      r="88"
+                      fill="none"
+                      stroke="url(#winArcGrad)"
+                      stroke-width="22"
+                      stroke-linecap="round"
+                      stroke-dasharray="0 553"
+                    />
+                  </g>
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="88"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.22)"
+                    stroke-width="22"
+                    stroke-dasharray="2 13.36"
+                  />
+                </svg>
+
+                <div class="wheel-needle-arm" id="wheelNeedleArm">
+                  <div class="wheel-needle"></div>
+                </div>
+
+                <div class="wheel-core">
+                  <strong id="upChance">0%</strong>
+                  <span class="tag" id="upMult">Выбери пару</span>
+                </div>
+              </div>
+
+              <button class="btn-primary" id="upSpinBtn" type="button" style="width:100%">Запустить апгрейд</button>
+              <div class="tag" id="upStatus">Цветная дуга — зона захода</div>
+            </div>
+
+            <div class="up-card">
+              <strong>2. Желаемый скин</strong>
+              <div class="pick-list" id="upTargetList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>© 2026 MARKNEHAY CORP • CS2 CASE &amp; UPGRADE PLATFORM</footer>
+  </main>
+
+  <script>
+    const SKINS = [
+      { name: "MAC-10", price: 7.5, color: "#38bdf8", img: "mac10.png" },
+      { name: "M4A1-S", price: 18.5, color: "#ec4899", img: "m4.png" },
+      { name: "AK-47", price: 32.0, color: "#ef4444", img: "ak.png" },
+      { name: "AWP", price: 95.0, color: "#f59e0b", img: "awp.png" },
+      { name: "Karambit", price: 140.0, color: "#a855f7", img: "karambit.png" },
+      { name: "Butterfly", price: 185.0, color: "#22c55e", img: "butterfly.png" }
+    ];
+
+    const BOXES = [
+      { id: "toxic", name: "Toxic Jungle Box", price: 6, tag: "Стартовый риск", img: "box1.png", weights: [38, 28, 18, 9, 4, 3] },
+      { id: "dust", name: "Dust Rush B Box", price: 15, tag: "Баланс и окуп", img: "box2.png", weights: [20, 26, 24, 15, 9, 6] },
+      { id: "vice", name: "Vice Neon Box", price: 30, tag: "Повышенный шанс ножа", img: "box3.png", weights: [8, 14, 22, 22, 18, 16] }
+    ];
+
+    const PROMO_SHOWCASE = [
+      ["ak.png", "karambit.png", "mac10.png"],
+      ["m4.png", "butterfly.png", "ak.png"],
+      ["mac10.png", "awp.png", "m4.png"]
+    ];
+
+    const ARC_CIRCUMFERENCE = 2 * Math.PI * 88;
+
+    let balance = Number(localStorage.getItem("mn_balance") ?? 60);
+    let inventory = JSON.parse(localStorage.getItem("mn_inv") ?? "[]");
+    let spinning = false;
+    let upgrading = false;
+    let muted = false;
+    let selectedSourceIdx = null;
+    let selectedTargetName = "AWP";
+    let promoRound = 0;
+    let audioCtx = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function save() {
+      localStorage.setItem("mn_balance", balance.toFixed(2));
+      localStorage.setItem("mn_inv", JSON.stringify(inventory));
+    }
+
+    function playTone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+      if (muted) return;
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playSound(kind) {
+      if (kind === "spin") {
+        for (let i = 0; i < 6; i++) playTone(260 + i * 35, 0.05, "triangle", 0.04, i * 0.07);
+      } else if (kind === "win") {
+        [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.22, "triangle", 0.09, i * 0.08));
+      } else if (kind === "bigwin") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.28, "sawtooth", 0.06, i * 0.075));
+      } else if (kind === "lose") {
+        [310, 235, 165].forEach((f, i) => playTone(f, 0.22, "sawtooth", 0.06, i * 0.09));
+      }
+    }
+
+    function setSlide(index) {
+      $("slideCases").classList.toggle("is-hidden", index !== 0);
+      $("slideUpgrader").classList.toggle("is-hidden", index !== 1);
+      $("slides").style.transform = `translateX(-${index * 50}%)`;
+      $("tabCases").classList.toggle("active", index === 0);
+      $("tabUpgrader").classList.toggle("active", index === 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (index === 1) renderUpgrader();
+    }
+
+    function pickSkin(weights) {
+      const total = weights.reduce((a, b) => a + b, 0);
+      let roll = Math.random() * total;
+      for (let i = 0; i < SKINS.length; i++) {
+        roll -= weights[i];
+        if (roll <= 0) return SKINS[i];
+      }
+      return SKINS[0];
+    }
+
+    function renderLiveStrip() {
+      $("liveStrip").innerHTML = SKINS.map((s) => `
+        <div class="drop-chip" style="--rarity:${s.color}">
+          <img src="${s.img}" alt="${s.name}">
+          <div><b>${s.name}</b><small>${s.price.toFixed(2)} BYN</small></div>
+        </div>
+      `).join("");
+    }
+
+    function renderBoxes() {
+      $("boxesGrid").innerHTML = BOXES.map((b) => `
+        <article class="box-card">
+          <img src="${b.img}" alt="${b.name}">
+          <div class="box-meta">
+            <strong>${b.name}</strong>
+            <span class="tag">${b.tag}</span>
+          </div>
+          <button class="btn-primary" data-box="${b.id}">Открыть • ${b.price.toFixed(2)} BYN</button>
+        </article>
+      `).join("");
+
+      $("boxesGrid").querySelectorAll("button[data-box]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const box = BOXES.find((item) => item.id === btn.dataset.box);
+          if (box) openBox(box);
+        });
+      });
+    }
+
+    function renderInventory() {
+      $("balance").textContent = `${balance.toFixed(2)} BYN`;
+      $("invCount").textContent = inventory.length;
+      const total = inventory.reduce((sum, item) => sum + item.price, 0);
+      $("sellAllBtn").textContent = inventory.length ? `Продать всё (${total.toFixed(2)} BYN)` : "Продать всё";
+      $("sellAllBtn").disabled = !inventory.length || spinning || upgrading;
+
+      if (!inventory.length) {
+        $("invContainer").innerHTML = `<div class="inv-empty">Пока пусто — открой любой бокс выше.</div>`;
+        return;
+      }
+
+      $("invContainer").innerHTML = `<div class="inv-grid">${inventory.map((item, idx) => `
+        <article class="inv-item" style="--rarity:${item.color}">
+          <img src="${item.img}" alt="${item.name}">
+          <strong>${item.name}</strong>
+          <button data-sell="${idx}">Продать • ${item.price.toFixed(2)} BYN</button>
+        </article>
+      `).join("")}</div>`;
+
+      $("invContainer").querySelectorAll("button[data-sell]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (upgrading) return;
+          const idx = Number(btn.dataset.sell);
+          const [sold] = inventory.splice(idx, 1);
+          if (sold) balance += sold.price;
+          selectedSourceIdx = null;
+          save();
+          renderInventory();
+          renderUpgrader();
+        });
+      });
+    }
+
+    function openBox(box) {
+      if (spinning || upgrading) return;
+      if (balance < box.price) {
+        $("rouletteResult").textContent = "Недостаточно BYN — нажми «+30 BYN» сверху.";
+        playSound("lose");
+        return;
+      }
+
+      spinning = true;
+      balance -= box.price;
+      save();
+      renderInventory();
+      playSound("spin");
+
+      const winner = pickSkin(box.weights);
+      const winIndex = 28;
+      const items = Array.from({ length: 36 }, (_, i) =>
+        i === winIndex ? winner : SKINS[Math.floor(Math.random() * SKINS.length)]
+      );
+
+      const track = $("track");
+      track.style.transition = "none";
+      track.style.transform = "translateX(0px)";
+      track.innerHTML = items.map((s) => `
+        <div class="slot" style="--rarity:${s.color}">
+          <img src="${s.img}" alt="${s.name}">
+          <span>${s.name}</span>
+        </div>
+      `).join("");
+
+      $("rouletteTitle").textContent = `Открываем: ${box.name}`;
+      $("rouletteResult").textContent = "Прокрутка...";
+
+      const step = 150;
+      const center = track.parentElement.clientWidth / 2;
+      const jitter = (Math.random() - 0.5) * 70;
+      const offset = winIndex * step + 70 - center + jitter;
+
+      requestAnimationFrame(() => {
+        track.style.transition = "transform 3.1s cubic-bezier(0.12, 0.85, 0.16, 1)";
+        track.style.transform = `translateX(-${Math.max(0, offset)}px)`;
+      });
+
+      setTimeout(() => {
+        spinning = false;
+        inventory.unshift(winner);
+        save();
+        renderInventory();
+        renderUpgrader();
+
+        if (winner.price >= 95) playSound("bigwin");
+        else if (winner.price >= box.price) playSound("win");
+        else playSound("lose");
+
+        const diff = winner.price >= box.price ? "в плюс" : "ниже цены бокса";
+        $("rouletteResult").textContent = `Выпало: ${winner.name} (${winner.price.toFixed(2)} BYN, ${diff})`;
+      }, 3200);
+    }
+
+    function startPromoLoop() {
+      const frame = $("promoFrame");
+
+      const runCycle = () => {
+        frame.className = "promo-frame is-blur";
+        const ticker = setInterval(() => {
+          const a = SKINS[Math.floor(Math.random() * SKINS.length)];
+          const b = SKINS[Math.floor(Math.random() * SKINS.length)];
+          const c = SKINS[Math.floor(Math.random() * SKINS.length)];
+          $("promoLeft").src = a.img;
+          $("promoCenter").src = b.img;
+          $("promoRight").src = c.img;
+        }, 95);
+
+        setTimeout(() => {
+          clearInterval(ticker);
+          const [left, center, right] = PROMO_SHOWCASE[promoRound % PROMO_SHOWCASE.length];
+          promoRound += 1;
+          $("promoLeft").src = left;
+          $("promoCenter").src = center;
+          $("promoRight").src = right;
+          frame.className = "promo-frame is-win";
+        }, 1350);
+
+        setTimeout(() => {
+          frame.className = "promo-frame is-brand";
+        }, 2950);
+
+        setTimeout(() => {
+          frame.className = "promo-frame";
+        }, 4450);
+
+        setTimeout(runCycle, 5200);
+      };
+
+      setTimeout(runCycle, 700);
+    }
+
+    function getUpgradeChance(source, target) {
+      if (!source || !target) return 0;
+      const raw = (source.price / target.price) * 85;
+      return Math.max(5, Math.min(80, Math.round(raw)));
+    }
+
+    function renderUpgrader() {
+      if (selectedSourceIdx !== null && !inventory[selectedSourceIdx]) {
+        selectedSourceIdx = null;
+      }
+      if (selectedSourceIdx === null && inventory.length) {
+        selectedSourceIdx = 0;
+      }
+
+      const sourceList = $("upSourceList");
+      if (!inventory.length) {
+        sourceList.innerHTML = `<div class="tag">Инвентарь пуст — открой кейс на первом слайде.</div>`;
+      } else {
+        sourceList.innerHTML = inventory.map((item, idx) => `
+          <button class="pick-btn ${idx === selectedSourceIdx ? "selected" : ""}" data-src="${idx}" type="button">
+            <img src="${item.img}" alt="${item.name}">
+            <strong>${item.name}</strong>
+            <span>${item.price.toFixed(2)} BYN</span>
+          </button>
+        `).join("");
+
+        sourceList.querySelectorAll("[data-src]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (upgrading) return;
+            selectedSourceIdx = Number(btn.dataset.src);
+            renderUpgrader();
+          });
+        });
+      }
+
+      const source = selectedSourceIdx !== null ? inventory[selectedSourceIdx] : null;
+      const targets = SKINS.filter((s) => !source || s.price > source.price);
+      if (targets.length && !targets.some((t) => t.name === selectedTargetName)) {
+        selectedTargetName = targets[0].name;
+      }
+
+      const targetList = $("upTargetList");
+      if (!targets.length) {
+        targetList.innerHTML = `<div class="tag">У тебя уже максимальный скин — выбери другой или продай.</div>`;
+      } else {
+        targetList.innerHTML = targets.map((s) => `
+          <button class="pick-btn ${s.name === selectedTargetName ? "selected" : ""}" data-tgt="${s.name}" type="button">
+            <img src="${s.img}" alt="${s.name}">
+            <strong>${s.name}</strong>
+            <span>${s.price.toFixed(2)} BYN</span>
+          </button>
+        `).join("");
+
+        targetList.querySelectorAll("[data-tgt]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (upgrading) return;
+            selectedTargetName = btn.dataset.tgt;
+            renderUpgrader();
+          });
+        });
+      }
+
+      const target = targets.find((t) => t.name === selectedTargetName) || null;
+      const chance = getUpgradeChance(source, target);
+      const dash = (ARC_CIRCUMFERENCE * chance) / 100;
+
+      $("upFromImg").src = source ? source.img : "mac10.png";
+      $("upFromName").textContent = source ? `${source.name} • ${source.price.toFixed(2)}` : "Не выбран";
+      $("upToImg").src = target ? target.img : "butterfly.png";
+      $("upToName").textContent = target ? `${target.name} • ${target.price.toFixed(2)}` : "Максимум";
+
+      $("upChance").textContent = `${chance}%`;
+      $("wheelArc").setAttribute("stroke-dasharray", `${dash.toFixed(1)} ${ARC_CIRCUMFERENCE.toFixed(1)}`);
+      $("upMult").textContent = source && target ? `x${(target.price / source.price).toFixed(2)}` : "Выбери пару";
+      $("upSpinBtn").disabled = upgrading || !source || !target;
+    }
+
+    function spinUpgrade() {
+      if (upgrading || selectedSourceIdx === null) return;
+      const source = inventory[selectedSourceIdx];
+      const target = SKINS.find((s) => s.name === selectedTargetName);
+      if (!source || !target || target.price <= source.price) return;
+
+      upgrading = true;
+      $("wheelStage").classList.remove("is-win", "is-lose");
+      renderInventory();
+      renderUpgrader();
+      playSound("spin");
+
+      const chance = getUpgradeChance(source, target);
+      const roll = Math.random() * 100;
+      const won = roll < chance;
+      const finalAngle = roll * 3.6;
+      const arm = $("wheelNeedleArm");
+
+      arm.style.transition = "none";
+      arm.style.transform = "rotate(0deg)";
+      $("upStatus").textContent = "Крутим колесо...";
+
+      requestAnimationFrame(() => {
+        arm.style.transition = "transform 3.2s cubic-bezier(0.08, 0.88, 0.14, 1)";
+        arm.style.transform = `rotate(${1800 + finalAngle}deg)`;
+      });
+
+      setTimeout(() => {
+        upgrading = false;
+        inventory.splice(selectedSourceIdx, 1);
+
+        if (won) {
+          inventory.unshift(target);
+          selectedSourceIdx = 0;
+          $("wheelStage").classList.add("is-win");
+          playSound(target.price >= 95 ? "bigwin" : "win");
+          $("upStatus").textContent = `Апгрейд зашёл: ${target.name} (${target.price.toFixed(2)} BYN)`;
+        } else {
+          selectedSourceIdx = inventory.length ? 0 : null;
+          $("wheelStage").classList.add("is-lose");
+          playSound("lose");
+          $("upStatus").textContent = `Не повезло — ${source.name} сгорел`;
+        }
+
+        save();
+        renderInventory();
+        renderUpgrader();
+      }, 3300);
+    }
+
+    $("tabCases").addEventListener("click", () => setSlide(0));
+    $("tabUpgrader").addEventListener("click", () => setSlide(1));
+    $("goUpgraderBtn").addEventListener("click", () => setSlide(1));
+    $("backCasesBtn").addEventListener("click", () => setSlide(0));
+    $("promoFrame").addEventListener("click", () => openBox(BOXES[2]));
+    $("upSpinBtn").addEventListener("click", spinUpgrade);
+
+    $("muteBtn").addEventListener("click", () => {
+      muted = !muted;
+      $("muteBtn").textContent = muted ? "Звук: выкл" : "Звук: вкл";
+    });
+
+    $("topupBtn").addEventListener("click", () => {
+      balance += 30;
+      save();
+      renderInventory();
+    });
+
+    $("sellAllBtn").addEventListener("click", () => {
+      if (!inventory.length || spinning || upgrading) return;
+      balance += inventory.reduce((sum, item) => sum + item.price, 0);
+      inventory = [];
+      selectedSourceIdx = null;
+      save();
+      renderInventory();
+      renderUpgrader();
+    });
+
+    $("heroBanner").addEventListener("click", () => openBox(BOXES[0]));
+
+    renderLiveStrip();
+    renderBoxes();
+    renderInventory();
+    renderUpgrader();
+    startPromoLoop();
+  </script>
+</body>
+</html>
